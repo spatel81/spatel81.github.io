@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Saumil S. Patel, PhD</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1a18;
+      --muted: #6b6b65;
+      --rule: #d9d9d2;
+      --bg: #f7f7f4;
+      --accent: #2a4a7f;
+      --page-w: 760px;
+    }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      padding: 0 1.5rem;
+    }
+
+    .page {
+      max-width: var(--page-w);
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    header {
+      padding: 4.5rem 0 2.5rem;
+      border-bottom: 1.5px solid var(--ink);
+      animation: fadeUp 0.7s ease both;
+    }
+
+    header .eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+
+    header .title {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+      font-style: italic;
+    }
+
+    header .contact-bar {
+      margin-top: 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    header .contact-bar a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    header .contact-bar a:hover { border-color: var(--accent); }
+
+    /* NAV */
+    nav {
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      gap: 2rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--ink); }
+
+    /* SECTIONS */
+    section {
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--rule);
+      animation: fadeUp 0.7s ease both;
+    }
+
+    section:last-of-type { border-bottom: none; }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.6rem;
+    }
+
+    /* ABOUT */
+    #about p { font-size: 1.08rem; max-width: 640px; color: #2e2e2a; }
+
+    /* EDUCATION */
+    .edu-entry {
+      display: grid;
+      grid-template-columns: 3rem 1fr;
+      gap: 0 1.2rem;
+      margin-bottom: 1.8rem;
+    }
+    .edu-entry:last-child { margin-bottom: 0; }
+
+    .edu-year {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding-top: 0.2rem;
+    }
+
+    .edu-degree {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .edu-institution {
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .edu-thesis {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .edu-thesis em { font-style: italic; }
+
+    /* PROJECTS */
+    .project { margin-bottom: 2rem; }
+    .project:last-child { margin-bottom: 0; }
+
+    .project-title {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+
+    .project-desc {
+      font-size: 0.97rem;
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    /* SUB-PROJECTS */
+    .subproject-list {
+      list-style: none;
+      margin-top: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .subproject-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .subproject-list li::before {
+      content: '↳';
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .subproject-list a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.95rem;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .subproject-list a:hover { border-color: var(--accent); }
+
+    /* PUBLICATIONS */
+    .pub {
+      display: grid;
+      grid-template-columns: 3rem 1fr;
+      gap: 0 1.2rem;
+      margin-bottom: 1.6rem;
+    }
+    .pub:last-child { margin-bottom: 0; }
+
+    .pub-year {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding-top: 0.25rem;
+    }
+
+    .pub-title { font-style: italic; color: var(--ink); }
+
+    .pub-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+
+    .pub-meta a {
+      color: var(--accent);
+      text-decoration: none;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      margin-left: 0.6rem;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .pub-meta a:hover { border-color: var(--accent); }
+
+    /* CONTACT */
+    #contact .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .contact-item .label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-item .value a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .contact-item .value a:hover { border-color: var(--accent); }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 0 3rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--rule);
+      letter-spacing: 0.08em;
+    }
+
+    /* ANIMATION */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    section:nth-of-type(1) { animation-delay: 0.15s; }
+    section:nth-of-type(2) { animation-delay: 0.22s; }
+    section:nth-of-type(3) { animation-delay: 0.29s; }
+    section:nth-of-type(4) { animation-delay: 0.36s; }
+    section:nth-of-type(5) { animation-delay: 0.43s; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <p class="eyebrow">Argonne National Laboratory</p>
+    <h1>Saumil S. Patel, PhD</h1>
+    <p class="title">Computational Scientist, Computational Science Division</p>
+    <div class="contact-bar">
+      <span><a href="mailto:spatel@anl.gov">spatel@anl.gov</a></span>
+      <span><a href="https://scholar.google.com/citations?user=lTqx0Z4AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar &#8599;</a></span>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#projects">Projects</a>
+    <a href="#publications">Publications</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">About</p>
+    <p>
+      Saumil Patel is a Computational Scientist in the Computational Science Division at Argonne National Laboratory. He holds a PhD in Mechanical Engineering with a focus in Computational Fluid Dynamics (CFD). His research interests span meshing techniques, high-order numerical methods, high-performance computing, and scientific machine learning.
+    </p>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="section-label">Education</p>
+
+    <div class="edu-entry">
+      <div class="edu-year">2016</div>
+      <div>
+        <p class="edu-degree">PhD in Mechanical Engineering</p>
+        <p class="edu-institution">The City College of New York</p>
+        <p class="edu-thesis">Thesis: <em>A Spectral-Element Discontinuous Galerkin Lattice Boltzmann Method for Thermal and Multiphase Flows in Complex Geometries</em></p>
+      </div>
+    </div>
+
+    <div class="edu-entry">
+      <div class="edu-year">2010</div>
+      <div>
+        <p class="edu-degree">M.A. in Applied Mathematics</p>
+        <p class="edu-institution">Hunter College</p>
+      </div>
+    </div>
+
+    <div class="edu-entry">
+      <div class="edu-year">2003</div>
+      <div>
+        <p class="edu-degree">B.A. in Mathematics and Economics</p>
+        <p class="edu-institution">Cornell University</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-label">Projects</p>
+
+    <div class="project">
+      <p class="project-title">Catalyst: Accelerating Research at the <a href="https://www.alcf.anl.gov/" target="_blank" rel="noopener">Argonne Leadership Computing Facility</a></p>
+      <p class="project-desc">
+        The Catalyst team provides key projects with an assigned expert &#8212; the &#8220;Catalyst&#8221; &#8212; to maximize and accelerate research. Catalysts are computational scientists with expertise across computational chemistry, physics, fluid dynamics, astrophysics, and more, who actively participate in and drive their assigned research projects. As a catalyst, I have collaborated with PIs on a multitude of simulations in the field of computational fluid dynamics. Here are a few:
+      </p>
+      <ul class="subproject-list">
+        <li>
+          <a href="https://www.alcf.anl.gov/science/case-studies/harvey-extreme-scale-visualization-and-analysis-fluid-structure-interactions" target="_blank" rel="noopener">
+            Extreme-Scale In-Situ Visualization and Analysis of Fluid-Structure-Interaction Simulations
+          </a>
+        </li>
+        <li>
+          <a href="https://www.alcf.anl.gov/science/projects/first-principles-simulation-hypersonic-flight" target="_blank" rel="noopener">
+            First Principles Simulation of Hypersonic Flight 
+          </a>
+        </li>
+        <li>
+          <a href="https://www.alcf.anl.gov/science/projects/exascale-simulations-rayleigh-benard-convection" target="_blank" rel="noopener">
+            Exascale simulations of Rayleigh-Benard Convection 
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications">
+    <p class="section-label">Publications</p>
+    <div class="pub">
+      <div class="pub-year">2026</div>
+      <div class="pub-content">
+        <p class="pub-title">A flux bounce-back scheme for the filtered Spectral Element Lattice Boltzmann Method</p>
+        <p class="pub-meta">
+          Chunheng Zhao, Saumil Patel, Hai Lu Lin, Misun Min, Taehun Lee &#8212; <em>Computers & Fluids</em>, 106987.
+          <a href="https://doi.org/10.1016/j.compfluid.2026.106987" target="_blank" rel="noopener">DOI &#8599;</a>
+        </p>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="pub-year">2019</div>
+      <div class="pub-content">
+        <p class="pub-title">A Characteristic-Based Spectral Element Method for Moving-Domain Problems</p>
+        <p class="pub-meta">
+          S. Patel, P. Fischer, M. Min, A. Tomboulides &#8212; <em>Journal of Scientific Computing</em>, 79(1), 564&#8211;592.
+          <a href="https://doi.org/10.1007/s10915-018-0876-6" target="_blank" rel="noopener">DOI &#8599;</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">Contact</p>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <p class="label">Email</p>
+        <p class="value"><a href="mailto:spatel@anl.gov">spatel@anl.gov</a></p>
+      </div>
+      <div class="contact-item">
+        <p class="label">Google Scholar</p>
+        <p class="value"><a href="https://scholar.google.com/citations?user=lTqx0Z4AAAAJ&hl=en" target="_blank" rel="noopener">View Profile &#8599;</a></p>
+      </div>
+      <div class="contact-item">
+        <p class="label">Institution</p>
+        <p class="value"><a href="https://www.anl.gov" target="_blank" rel="noopener">Argonne National Laboratory &#8599;</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>&#169; Saumil S. Patel &#160;&#183;&#160; Argonne National Laboratory</footer>
+
+</div>
+</body>
+</html>
